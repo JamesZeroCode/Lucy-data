@@ -1,0 +1,9 @@
+# node / tooling
+node_modules/
+
+# OS / editor
+.DS_Store
+*.swp
+
+# logs
+*.log
