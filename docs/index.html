@@ -23,6 +23,15 @@
       <button type="submit" class="add-btn" aria-label="Add todo">Add</button>
     </form>
 
+    <div class="filter-bar" aria-label="Todo filters">
+      <div class="filter-buttons">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Active</button>
+        <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">Completed</button>
+      </div>
+      <p class="todo-count" aria-live="polite"><span id="todo-count">0</span> items</p>
+    </div>
+
     <section aria-live="polite" aria-atomic="true">
       <ul id="todo-list" class="todo-list" role="list"></ul>
       <p id="empty-state" class="empty-state" hidden>No todos yet. Add one above!</p>

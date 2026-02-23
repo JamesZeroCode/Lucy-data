@@ -1,41 +1,31 @@
-# Todo List MVP
+# Todo List (Web) — MVP + Filters
 
-A simple, accessible todo list app built with plain HTML, CSS, and vanilla JavaScript.
+A simple, accessible todo list app built with plain HTML/CSS/vanilla JS.
 
-## Run Instructions
+## Run
 
 ### Option 1: Open directly
-Double-click `index.html` or open it in your browser.
+Open `index.html` in your browser.
 
 ### Option 2: Static server
 ```bash
 # Python 3
 python -m http.server 8000
-
-# Node.js (npx)
-npx serve
 ```
-Then visit `http://localhost:8000`
+Then visit: http://localhost:8000
 
 ## Features
 
-- Add new todos
+- Add todo
 - Toggle complete/incomplete
-- Delete todos
-- Persists to localStorage
-- Keyboard accessible
-- Screen reader friendly
+- Delete todo
+- Filter: All / Active / Completed
+- Persists to `localStorage`
 
-## Data Structure
+## Data
 
-Todos are stored as:
+Stored under localStorage key: `todo-app-todos`
+
 ```js
-{
-  id: string,
-  text: string,
-  completed: boolean,
-  createdAt: string // ISO timestamp
-}
+{ id: string, text: string, completed: boolean, createdAt: string }
 ```
-
-Storage key: `todo-app-todos`

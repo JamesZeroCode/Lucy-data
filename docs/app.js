@@ -1,11 +1,14 @@
 const STORAGE_KEY = 'todo-app-todos';
 
 let todos = [];
+let currentFilter = 'all'; // all | active | completed
 
 const form = document.getElementById('todo-form');
 const input = document.getElementById('todo-input');
 const todoList = document.getElementById('todo-list');
 const emptyState = document.getElementById('empty-state');
+const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
+const todoCount = document.getElementById('todo-count');
 
 function loadTodos() {
   try {
@@ -36,17 +39,45 @@ function escapeHtml(text) {
   return div.innerHTML;
 }
 
+function getVisibleTodos() {
+  if (currentFilter === 'active') return todos.filter(t => !t.completed);
+  if (currentFilter === 'completed') return todos.filter(t => t.completed);
+  return todos;
+}
+
+function updateFilterUI() {
+  filterButtons.forEach(btn => {
+    const isActive = btn.dataset.filter === currentFilter;
+    btn.setAttribute('aria-pressed', String(isActive));
+  });
+}
+
 function render() {
   todoList.innerHTML = '';
 
+  const visible = getVisibleTodos();
+
+  // Count shows total items (not filtered)
+  todoCount.textContent = String(todos.length);
+
   if (todos.length === 0) {
+    emptyState.textContent = 'No todos yet. Add one above!';
     emptyState.hidden = false;
+    updateFilterUI();
+    return;
+  }
+
+  if (visible.length === 0) {
+    emptyState.textContent = 'No matching todos in this filter.';
+    emptyState.hidden = false;
+    updateFilterUI();
     return;
   }
 
   emptyState.hidden = true;
+  updateFilterUI();
 
-  todos.forEach(todo => {
+  visible.forEach(todo => {
     const li = document.createElement('li');
     li.className = 'todo-item' + (todo.completed ? ' completed' : '');
 
@@ -109,6 +140,13 @@ form.addEventListener('submit', e => {
     input.value = '';
     input.focus();
   }
+});
+
+filterButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    currentFilter = btn.dataset.filter || 'all';
+    render();
+  });
 });
 
 loadTodos();
