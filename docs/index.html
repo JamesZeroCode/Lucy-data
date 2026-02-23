@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo List</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Todo List</h1>
+    
+    <form id="todo-form" class="todo-form">
+      <label for="todo-input" class="visually-hidden">New todo item</label>
+      <input 
+        type="text" 
+        id="todo-input" 
+        class="todo-input" 
+        placeholder="What needs to be done?"
+        autocomplete="off"
+        required
+      >
+      <button type="submit" class="add-btn" aria-label="Add todo">Add</button>
+    </form>
+
+    <section aria-live="polite" aria-atomic="true">
+      <ul id="todo-list" class="todo-list" role="list"></ul>
+      <p id="empty-state" class="empty-state" hidden>No todos yet. Add one above!</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
